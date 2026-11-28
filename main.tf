@@ -22,7 +22,7 @@ resource "terraform_data" "main" {
     host = aws_instance.main.private_ip
   }
 provisioner "file" {
-  source = "${path.module}/bootstrap.sh"
+  source = "bootstrap.sh"
   destination = "/tmp/bootstrap.sh"
 }
 
@@ -170,7 +170,7 @@ resource "aws_alb_listener_rule" "main" {
   }
   condition {
     host_header {
-      values = ["local.host_header"]
+      values = [local.host_header]
     }
   }
 }
