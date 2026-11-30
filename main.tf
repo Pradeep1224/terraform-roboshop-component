@@ -81,7 +81,7 @@ tags = merge(
 
 resource "aws_lb_target_group" "main" {
   name     = "${local.common_name}-${var.component}"
-  port     = var.component == "froentend" ? 80 : 8080
+  port     = var.component == "frontend" ? 80 : 8080
   protocol = "HTTP"
   vpc_id   = local.vpc_id
   deregistration_delay = 10
@@ -90,8 +90,8 @@ resource "aws_lb_target_group" "main" {
     interval = 10
     unhealthy_threshold = 2
     matcher = "200-299"
-    path = var.component == "froentend" ? "/" :  "/health"
-    port =   var.component == "froentend" ? 80 : 8080
+    path = var.component == "frontend" ? "/" :  "/health"
+    port =   var.component == "frontend" ? 80 : 8080
     protocol = HTTP
     timeout = 5
 
