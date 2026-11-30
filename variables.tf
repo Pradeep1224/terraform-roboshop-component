@@ -17,7 +17,7 @@ variable "app_version" {
   default = "v4"
 }
 variable "component" {
-  type = "string"
+  type = string
   
 }
 
