@@ -36,7 +36,7 @@ provisioner "file" {
 
 
 resource "aws_ec2_instance_state" "main" {
-  instance_id = aws_instance.catalogue.id
+  instance_id = aws_instance.main.id
   state       = "stopped"
   depends_on = [ terraform_data.main ]
 }
@@ -92,7 +92,7 @@ resource "aws_lb_target_group" "main" {
     matcher = "200-299"
     path = var.component == "frontend" ? "/" :  "/health"
     port =   var.component == "frontend" ? 80 : 8080
-    protocol = HTTP
+    protocol = "HTTP"
     timeout = 5
 
   }
